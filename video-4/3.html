@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SVG Mask Scroll Reveal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+    }
+
+    .mask-layer {
+      position: absolute;
+      inset: 0;
+      background: white;
+      mask: url(#text-mask);
+      -webkit-mask: url(#text-mask);
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: 100px;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: 100px;
+      transition: mask-size 0.3s, -webkit-mask-size 0.3s;
+    }
+
+    main {
+      padding: 2rem;
+      background: linear-gradient(to bottom, #f0f0f0, #ddd);
+      min-height: 200vh;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Hero Section with SVG Mask -->
+  <section class="hero">
+    <svg width="0" height="0">
+      <defs>
+        <mask id="text-mask" maskUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+          <text id="mask-text" x="50%" y="50%" text-anchor="middle" dy=".35em"
+            fill="black" font-size="100" font-weight="bold" font-family="Arial">
+            VI
+          </text>
+        </mask>
+      </defs>
+    </svg>
+    <div class="mask-layer"></div>
+  </section>
+
+  <!-- Main Website Content -->
+  <main>
+    <h1>Welcome to My Website</h1>
+    <p>
+      👋 এটি একটি SVG Mask Scroll Reveal Effect। Scroll করলে “VI” টেক্সট ধীরে ধীরে zoom হয়ে অদৃশ্য হয়ে যাবে।
+    </p>
+    <p>
+      আর এর ভেতরের আসল ওয়েবসাইট ধীরে ধীরে দেখা যাবে।
+    </p>
+    <p>
+      ✅ তুমি চাইলে টেক্সটের বদলে নিজের SVG Logo বসাতে পারো।
+    </p>
+    <div style="height: 2000px;"></div>
+  </main>
+
+  <script>
+    // Scroll করার সময় SVG Mask Zoom + Fade হবে
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const maxZoom = 3000; // zoom size limit
+      const zoomSize = Math.min(100 + scrollY * 3, maxZoom);
+      const opacity = 1 - Math.min(scrollY / 800, 1); // fade effect
+
+      const maskLayer = document.querySelector(".mask-layer");
+      maskLayer.style.maskSize = `${zoomSize}px`;
+      maskLayer.style.webkitMaskSize = `${zoomSize}px`;
+      maskLayer.style.opacity = opacity;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Raufur</h1>
+
+
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+            color: white;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 100px;
+            /* background-color: brown; */
+            overflow: hidden;
+        }
+        h1 span{
+            display: inline-block;
+        }
+    </style>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        function breakText() { // for breaking each alphabet for conver all into an span tag
+            let name = document.querySelector("h1")
+            let text = name.textContent
+            let splitText = text.split("");
+            let cut = "";
+            splitText.forEach((e) => {
+                cut += `<span>${e}</span>`
+            });
+            name.innerHTML = cut;
+        }
+        breakText()
+gsap.from("h1 span",{
+    y:70,
+    opacity:0,
+    duration:0.8,
+    delay:0.5,
+    stagger:0.19
+})
+
+    </script>
+</body>
+
+</html>

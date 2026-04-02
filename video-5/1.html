@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div id="main">
+        <div id="nav">
+            <h2> Sheryins</h2>
+            <i class="ri-menu-line"></i>
+        </div>
+        <div id="full">
+            <h4>Work</h4>
+            <h4>About</h4>
+            <h4>Services</h4>
+            <h4>Courses</h4>
+            <i class="ri-close-fill"></i>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+        body{
+            overflow-x: hidden;
+        }
+
+        #main {
+            height: 100%;
+            width: 100%;
+            background-image: url(https://plus.unsplash.com/premium_photo-1733317236155-b0e1a2930f37?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170);
+            background-size: cover;
+            background-position: center;
+
+        }
+        #nav{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 50px;
+        }
+        #nav i{
+            font-size: 30px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        #nav h2{
+            font-size: 30px;
+            
+        }
+        #full{
+            height: 100%;
+            width: 40%;
+            position: absolute;
+            top: 0;
+            right: -40%;    /*  similar to width*/
+            background-color: rgba(255, 255, 255, 0.514);
+            backdrop-filter: blur(10px);
+            padding: 140px 50px ;
+
+        }
+        #full h4{
+            font-size: 50px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        #full i{
+            position: absolute;
+            top: 5%;
+            right: 10%;
+            background-color: white;
+            border-radius: 50%;
+            padding:5px ;
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+    </style>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+        integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+
+
+let menu = document.querySelector("#nav i");
+let close = document.querySelector("#full i");
+let tl = gsap.timeline()
+tl.to("#full",{
+    right:0,
+    duration:0.5,
+   
+})
+tl.from("#full h4",{
+    x:100,
+    duration:0.6,
+     stagger:0.2,
+    opacity:0
+})
+tl.pause()
+menu.addEventListener("click",()=>{
+    tl.play()
+})
+close.addEventListener("click",()=>{
+    tl.reverse()
+})
+    
+    
+    </script>
+</body>
+
+</html>

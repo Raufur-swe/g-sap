@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+html , body{
+    height: 100%;
+    width: 100%;
+}
+
+#box-1{
+    height: 300px;
+    width: 300px;
+    background-color: crimson;
+    text-align: center;
+    border-radius: 20px;
+}
+#box-2{
+    margin-top: 10px;
+    height: 300px;
+    width: 300px;
+    background-color: rgb(105, 11, 101);
+    text-align: center;
+    border-radius: 20px;
+    
+}

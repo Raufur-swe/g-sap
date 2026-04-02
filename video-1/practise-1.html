@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>practise -1</title>
+</head>
+
+<body>
+    <nav>
+        <div class="right">
+            <h2>RaVan</h2>
+        </div>
+        <div class="left">
+
+
+            <ul>
+                <li>
+                    <a href="#">Home</a>
+                </li>
+                <li>
+                    <a href="#">About</a>
+                </li>
+                <li>
+                    <a href="#">Services</a>
+                </li>
+                <li>
+                    <a href="#">Work</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: aqua;
+            padding: 30px 20px;
+        }
+
+        .left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left ul {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+
+        }
+
+        li {
+            display: flex;
+            /* background-color: aquamarine; */
+
+        }
+
+        .left ul li a {
+            text-decoration: none;
+            font-size: 18px;
+            color: black;
+        }
+
+        .right {
+            font-weight: 600;
+            font-size: 28px;
+        }
+    </style>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+    let tl = gsap.timeline()
+    tl.from("h2",{
+        opacity:0,
+        y:-20,
+        duration:1,
+        delay:0.5,
+    })
+    tl.from("a",{
+         opacity:0,
+        y:-20,
+        duration:1,
+        stagger:0.3,
+    })
+</script>
+</body>
+
+</html>

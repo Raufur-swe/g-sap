@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ 
+   <div id="page-1">
+  <div class="box"></div>
+</div>
+
+<div id="page-2">
+  <h2>Experences</h2>
+</div>
+
+<div id="page-3">
+  <div class="box"></div>
+</div>
+ 
+    <!-- css -->
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+        body{
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        #page-1{
+            height: 100vh;
+            width: 100%;
+            background-color: aqua;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #page-2{
+            height: 100vh;
+            width: 100%;
+            background-color: lightcoral;
+            padding: 20vw ,0;
+        }
+        #page-2 h2{
+            
+            font-size: 40vw;
+            font-weight: 500;
+        }
+        
+        #page-3{
+            height: 100vh;
+            width: 100%;
+            background-color: lightgreen;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box{
+            height: 300px;
+            width: 300px;
+            background-color: brown;
+        }
+    </style>
+    
+    
+    
+    
+    
+    
+    <!-- gsap cdn -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- scrolltrigger cdn -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- script.js -->
+    <script>
+gsap.from("#page-1 .box",{
+    rotate:360,
+    duration:2,
+    delay:1,
+    opacity:0,
+})
+gsap.from("#page-3 .box",{
+    rotate:760,
+    duration:2,
+    opacity:0,
+    scale:0.5,
+    scrollTrigger:{
+        trigger:"#page-3 .box",
+        scroller:"body",
+        markers:true,
+        start:"top 60%",
+        scrub:2,
+        
+        
+    }
+})
+
+gsap.to("#page-2 h2",{
+    transform:"translateX(-100%)",
+     scrollTrigger:{
+        trigger: " #page-2 ",
+        scroller:"body",
+        markers:true,
+        start:"top 0%",
+        end:"top -150%",
+        scrub:2,
+        pin:true
+     }
+})
+    </script>
+</body>
+</html>

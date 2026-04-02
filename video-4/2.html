@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSAP Cursor Move</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        #main {
+            height: 100%;
+            width: 100%;
+            background-color: black;
+        }
+
+        #cursor {
+            height: 20px;
+            width: 20px;
+            background-color: white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none; /* so it doesn't block clicks */
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="cursor"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        const main = document.querySelector("#main");
+        const cursor = document.querySelector("#cursor");
+
+        // Animate cursor to the position of the mouse click
+        main.addEventListener("mousemove", function (event) {
+            gsap.to(cursor, {
+                x: event.clientX,
+                y: event.clientY,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+
+</html>

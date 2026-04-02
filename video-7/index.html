@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <div id="page-1">
+
+    </div>
+    <div id="page-2">
+        <div id="move">
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+            <div class="icon">
+                <h1> Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+
+            </div>
+        </div>
+    </div>
+    <div id="page-3">
+
+    </div>
+
+
+
+
+
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background: #111;
+        }
+
+        #page-1,
+        #page-2,
+        #page-3 {
+            height: 100%;
+            width: 100%;
+        }
+
+        #move {
+            background-color: limegreen;
+            display: flex;
+            overflow-x: hidden;
+
+        }
+
+        .icon {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            transform: translateX(-100%);
+
+        }
+
+        .icon h1 {
+            font-size: 40px;
+        }
+
+        .icon img {
+            height: 35px;
+        }
+    </style>
+
+
+
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        let icon = document.querySelectorAll(".icon")
+        
+        function infiniteScroll(){
+
+            window.addEventListener("wheel", (e) => {
+            // wheel event for mouse scroll
+            //deltaY for  scroll up-down value
+            if (e.deltaY > 0) {
+                gsap.to(icon, {
+                    transform: 'translateX(-200%)',
+                    duration: 4,
+                    repeat: -1,
+                    ease: "none"
+
+               })
+               gsap.to(".icon img",{
+                rotate:180,
+               })
+            }else{
+                gsap.to(icon, {
+                    transform: 'translateX(0%)',
+                    duration: 4,
+                    repeat: -1,
+                    ease: "none"
+
+               })
+                gsap.to(".icon img",{
+                rotate:0,
+               })
+
+            }
+        })
+        }
+        infiniteScroll()
+        
+    </script>
+</body>
+
+</html>
